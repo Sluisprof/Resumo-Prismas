@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula: Volume de Prismas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .formula {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .exemplo {
+            background-color: #e8f4f8;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .exercicio {
+            background-color: #f0f7fd;
+            border-left: 4px solid #2980b9;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 5px;
+            width: 100px;
+        }
+        .resultado {
+            font-weight: bold;
+            color: #27ae60;
+            margin-top: 10px;
+        }
+        .solucao {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background-color: #3498db;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aula: Volume de Prismas</h1>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="mudarAba('teoria')">Teoria</div>
+            <div class="tab" onclick="mudarAba('exercicios')">Exercícios</div>
+            <div class="tab" onclick="mudarAba('calculadora')">Calculadora</div>
+        </div>
+        
+        <div id="teoria" class="tab-content active">
+            <h2>O que é um Prisma?</h2>
+            <p>Um prisma é um sólido geométrico que possui duas bases paralelas e congruentes, e faces laterais que são paralelogramos.</p>
+            
+            <h2>Fórmula do Volume</h2>
+            <p>O volume de qualquer prisma é calculado pela fórmula:</p>
+            <div class="formula">
+                Volume = Área da Base × Altura
+            </div>
+            
+            <h2>Tipos de Prismas</h2>
+            <h3>Prisma Retangular (Paralelepípedo)</h3>
+            <p>Base retangular:</p>
+            <div class="formula">
+                Volume = Comprimento × Largura × Altura
+            </div>
+            
+            <h3>Prisma Triangular</h3>
+            <p>Base triangular:</p>
+            <div class="formula">
+                Volume = (Base do triângulo × Altura do triângulo)/2 × Altura do prisma
+            </div>
+            
+            <h3>Prisma Hexagonal</h3>
+            <p>Base hexagonal:</p>
+            <div class="formula">
+                Volume = (3 × √3 × Lado²)/2 × Altura do prisma
+            </div>
+            
+            <h2>Exemplo Prático</h2>
+            <div class="exemplo">
+                <p><strong>Exemplo:</strong> Calcule o volume de um prisma retangular com comprimento 5cm, largura 3cm e altura 10cm.</p>
+                <p><strong>Solução:</strong></p>
+                <p>Volume = Comprimento × Largura × Altura</p>
+                <p>Volume = 5cm × 3cm × 10cm = 150cm³</p>
+            </div>
+        </div>
+        
+        <div id="exercicios" class="tab-content">
+            <h2>Exercícios Práticos</h2>
+            
+            <div class="exercicio">
+                <h3>Exercício 1: Prisma Retangular</h3>
+                <p>Calcule o volume de um prisma retangular com comprimento 8m, largura 5m e altura 12m.</p>
+                <button onclick="mostrarSolucao(1)">Mostrar Solução</button>
+                <div id="solucao1" class="solucao">
+                    <p>Volume = Comprimento × Largura × Altura</p>
+                    <p>Volume = 8m × 5m × 12m = 480m³</p>
+                </div>
+            </div>
+            
+            <div class="exercicio">
+                <h3>Exercício 2: Prisma Triangular</h3>
+                <p>Calcule o volume de um prisma triangular onde a base do triângulo mede 6cm, a altura do triângulo mede 4cm e a altura do prisma é 10cm.</p>
+                <button onclick="mostrarSolucao(2)">Mostrar Solução</button>
+                <div id="solucao2" class="solucao">
+                    <p>Área da base = (Base do triângulo × Altura do triângulo)/2</p>
+                    <p>Área da base = (6cm × 4cm)/2 = 12cm²</p>
+                    <p>Volume = Área da base × Altura do prisma</p>
+                    <p>Volume = 12cm² × 10cm = 120cm³</p>
+                </div>
+            </div>
+            
+            <div class="exercicio">
+                <h3>Exercício 3: Prisma com Base Quadrada</h3>
+                <p>Calcule o volume de um prisma com base quadrada de lado 7cm e altura 15cm.</p>
+                <button onclick="mostrarSolucao(3)">Mostrar Solução</button>
+                <div id="solucao3" class="solucao">
+                    <p>Área da base = Lado × Lado</p>
+                    <p>Área da base = 7cm × 7cm = 49cm²</p>
+                    <p>Volume = Área da base × Altura</p>
+                    <p>Volume = 49cm² × 15cm = 735cm³</p>
+                </div>
+            </div>
+            
+            <div class="exercicio">
+                <h3>Exercício 4: Prisma com Base em Forma de Trapézio</h3>
+                <p>Calcule o volume de um prisma cuja base é um trapézio com bases de 5cm e 9cm, altura de 4cm, e altura do prisma de 12cm.</p>
+                <button onclick="mostrarSolucao(4)">Mostrar Solução</button>
+                <div id="solucao4" class="solucao">
+                    <p>Área do trapézio = (Base maior + Base menor) × Altura / 2</p>
+                    <p>Área da base = (9cm + 5cm) × 4cm / 2 = 28cm²</p>
+                    <p>Volume = Área da base × Altura do prisma</p>
+                    <p>Volume = 28cm² × 12cm = 336cm³</p>
+                </div>
+            </div>
+            
+            <div class="exercicio">
+                <h3>Exercício 5: Prisma Hexagonal</h3>
+                <p>Calcule o volume de um prisma hexagonal regular com lado da base de 4cm e altura de 10cm.</p>
+                <button onclick="mostrarSolucao(5)">Mostrar Solução</button>
+                <div id="solucao5" class="solucao">
+                    <p>Área do hexágono regular = (3 × √3 × Lado²)/2</p>
+                    <p>Área da base = (3 × √3 × 4²)/2 = (3 × 1.732 × 16)/2 ≈ 41.57cm²</p>
+                    <p>Volume = Área da base × Altura</p>
+                    <p>Volume = 41.57cm² × 10cm ≈ 415.7cm³</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="calculadora" class="tab-content">
+            <h2>Calculadora de Volume de Prismas</h2>
+            
+            <div>
+                <h3>Prisma Retangular</h3>
+                <p>Comprimento: <input type="number" id="comprimento" placeholder="cm"></p>
+                <p>Largura: <input type="number" id="largura" placeholder="cm"></p>
+                <p>Altura: <input type="number" id="alturaRet" placeholder="cm"></p>
+                <button onclick="calcularRetangular()">Calcular Volume</button>
+                <div id="resultadoRet" class="resultado"></div>
+            </div>
+            
+            <div>
+                <h3>Prisma Triangular</h3>
+                <p>Base do triângulo: <input type="number" id="baseTri" placeholder="cm"></p>
+                <p>Altura do triângulo: <input type="number" id="alturaTri" placeholder="cm"></p>
+                <p>Altura do prisma: <input type="number" id="alturaPrismaTri" placeholder="cm"></p>
+                <button onclick="calcularTriangular()">Calcular Volume</button>
+                <div id="resultadoTri" class="resultado"></div>
+            </div>
+            
+            <div>
+                <h3>Prisma com Base Quadrada</h3>
+                <p>Lado do quadrado: <input type="number" id="ladoQuadrado" placeholder="cm"></p>
+                <p>Altura do prisma: <input type="number" id="alturaQuadrado" placeholder="cm"></p>
+                <button onclick="calcularQuadrado()">Calcular Volume</button>
+                <div id="resultadoQuad" class="resultado"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funções para alternar entre abas
+        function mudarAba(aba) {
+            // Esconder todas as abas
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remover classe active de todas as tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar a aba selecionada
+            document.getElementById(aba).classList.add('active');
+            
+            // Adicionar classe active à tab selecionada
+            event.target.classList.add('active');
+        }
+        
+        // Funções para mostrar soluções dos exercícios
+        function mostrarSolucao(numero) {
+            const solucao = document.getElementById('solucao' + numero);
+            if (solucao.style.display === 'block') {
+                solucao.style.display = 'none';
+            } else {
+                solucao.style.display = 'block';
+            }
+        }
+        
+        // Funções da calculadora
+        function calcularRetangular() {
+            const comprimento = parseFloat(document.getElementById('comprimento').value);
+            const largura = parseFloat(document.getElementById('largura').value);
+            const altura = parseFloat(document.getElementById('alturaRet').value);
+            
+            if (isNaN(comprimento) || isNaN(largura) || isNaN(altura)) {
+                document.getElementById('resultadoRet').textContent = 'Por favor, preencha todos os campos com valores numéricos.';
+                return;
+            }
+            
+            const volume = comprimento * largura * altura;
+            document.getElementById('resultadoRet').textContent = `Volume: ${volume.toFixed(2)} cm³`;
+        }
+        
+        function calcularTriangular() {
+            const baseTri = parseFloat(document.getElementById('baseTri').value);
+            const alturaTri = parseFloat(document.getElementById('alturaTri').value);
+            const alturaPrisma = parseFloat(document.getElementById('alturaPrismaTri').value);
+            
+            if (isNaN(baseTri) || isNaN(alturaTri) || isNaN(alturaPrisma)) {
+                document.getElementById('resultadoTri').textContent = 'Por favor, preencha todos os campos com valores numéricos.';
+                return;
+            }
+            
+            const areaBase = (baseTri * alturaTri) / 2;
+            const volume = areaBase * alturaPrisma;
+            document.getElementById('resultadoTri').textContent = `Volume: ${volume.toFixed(2)} cm³`;
+        }
+        
+        function calcularQuadrado() {
+            const lado = parseFloat(document.getElementById('ladoQuadrado').value);
+            const altura = parseFloat(document.getElementById('alturaQuadrado').value);
+            
+            if (isNaN(lado) || isNaN(altura)) {
+                document.getElementById('resultadoQuad').textContent = 'Por favor, preencha todos os campos com valores numéricos.';
+                return;
+            }
+            
+            const areaBase = lado * lado;
+            const volume = areaBase * altura;
+            document.getElementById('resultadoQuad').textContent = `Volume: ${volume.toFixed(2)} cm³`;
+        }
+    </script>
+</body>
+</html>
